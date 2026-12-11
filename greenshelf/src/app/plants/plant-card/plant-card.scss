@@ -1,0 +1,37 @@
+// src/app/plants/plant-card/plant-card.scss
+.title {
+  margin: 0;
+  font: inherit;
+}
+
+.title a {
+  color: inherit;
+}
+
+mat-card-header {
+  position: relative;
+}
+
+.pin {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+
+.filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+meter {
+  width: 100%;
+}
+
+.note {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// Exercise 5-2: the error container roles keep text readable.
+.overdue {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}

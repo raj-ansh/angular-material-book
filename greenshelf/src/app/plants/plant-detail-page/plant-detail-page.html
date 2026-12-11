@@ -1,0 +1,44 @@
+<!-- src/app/plants/plant-detail-page/plant-detail-page.html -->
+<mat-card appearance="outlined" class="summary">
+  <mat-card-header>
+    <mat-card-title
+      ><h1 class="title">{{ current().name }}</h1></mat-card-title
+    >
+    <mat-card-subtitle
+      >{{ current().species }} · {{ location() }}</mat-card-subtitle
+    >
+  </mat-card-header>
+  <mat-card-content>
+    <p>
+      Water every {{ current().waterEveryDays }} days. Next watering:
+      <strong>{{ daysLeft() | wateringLabel }}</strong>.
+    </p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button matButton type="button" class="delete" (click)="delete()">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+    <button matButton="filled" type="button" (click)="water()">
+      <mat-icon>water_drop</mat-icon>
+      Water now
+    </button>
+  </mat-card-actions>
+</mat-card>
+
+<nav mat-tab-nav-bar [tabPanel]="tabPanel" aria-label="Plant sections">
+  @for (tab of tabs; track tab.path) {
+    <a
+      mat-tab-link
+      [routerLink]="tab.path"
+      routerLinkActive
+      #rla="routerLinkActive"
+      [active]="rla.isActive"
+    >
+      {{ tab.label }}
+    </a>
+  }
+</nav>
+<mat-tab-nav-panel #tabPanel>
+  <router-outlet />
+</mat-tab-nav-panel>

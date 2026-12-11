@@ -1,0 +1,30 @@
+// src/ch20/search-panel.scss
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 48px max(16px, calc(50% - 320px));
+  background: var(--mat-sys-surface);
+}
+
+// animate.enter adds this class while the panel appears.
+.panel-enter {
+  animation: slide-down 200ms ease-out;
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+// People who ask their system for less motion get the panel without it.
+@media (prefers-reduced-motion: reduce) {
+  .panel-enter {
+    animation: none;
+  }
+}

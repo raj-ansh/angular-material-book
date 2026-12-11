@@ -1,0 +1,21 @@
+// src/appa/m2-theme.scss — a Material 2 theme as Angular 14–16 had it,
+// with the m2- prefix that Angular Material 22 requires
+@use '@angular/material' as mat;
+
+$primary: mat.m2-define-palette(mat.$m2-teal-palette);
+$accent: mat.m2-define-palette(mat.$m2-amber-palette, A200);
+$theme: mat.m2-define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+    ),
+    typography: mat.m2-define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.core();
+html {
+  @include mat.all-component-themes($theme);
+}

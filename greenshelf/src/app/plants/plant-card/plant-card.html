@@ -1,0 +1,52 @@
+<!-- src/app/plants/plant-card/plant-card.html -->
+<mat-card
+  appearance="outlined"
+  [appOverdue]="plant()"
+  [today]="today()"
+>
+  <mat-card-header>
+    <mat-card-title>
+      <h2 class="title">
+        <a [routerLink]="['/plants', plant().id]">{{ plant().name }}</a>
+      </h2>
+    </mat-card-title>
+    <mat-card-subtitle>
+      {{ plant().species }} · {{ location() }}
+    </mat-card-subtitle>
+    <button
+      matIconButton
+      type="button"
+      class="pin"
+      [attr.aria-label]="'Pin ' + plant().name"
+      [attr.aria-pressed]="pinned()"
+      (click)="pinned.set(!pinned())"
+    >
+      <mat-icon [class.filled]="pinned()">keep</mat-icon>
+    </button>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="due">Next watering: {{ daysLeft() | wateringLabel }}</p>
+    <meter
+      min="0"
+      [max]="plant().waterEveryDays"
+      [value]="daysSince()"
+      [attr.aria-label]="'Days since watering: ' + daysSince()"
+    ></meter>
+    <div class="note">
+      <ng-content select="[plantCardNote]"
+        >No care notes yet.</ng-content
+      >
+    </div>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <ng-content select="[plantCardActions]" />
+    <button
+      matButton="tonal"
+      type="button"
+      class="water"
+      (click)="watered.emit(plant().id)"
+    >
+      Water now
+    </button>
+  </mat-card-actions>
+</mat-card>

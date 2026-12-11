@@ -1,0 +1,13 @@
+// src/appa/m3-theme.scss — the same intent as a Material 3 theme
+@use '@angular/material' as mat;
+
+html {
+  color-scheme: light dark;
+  @include mat.theme(
+    (
+      color: mat.$cyan-palette,
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}

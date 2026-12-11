@@ -1,0 +1,55 @@
+<!-- src/app/events/event-detail-page/event-detail-page.html -->
+<a matButton routerLink="/events" class="back">
+  <mat-icon>arrow_back</mat-icon>
+  All events
+</a>
+
+<mat-card appearance="outlined" class="summary">
+  <mat-card-header>
+    <mat-card-title>
+      <h1 class="title">{{ event().title }}</h1>
+    </mat-card-title>
+    <mat-card-subtitle>
+      {{ event().startsAt | date: 'EEEE, MMMM d, y, h:mm a' }} · {{ event().venue }}
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <p class="availability">{{ availability() }}</p>
+  </mat-card-content>
+  <mat-card-actions align="end">
+    <button matButton type="button" class="delete" (click)="deleteEvent()">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+    <button matButton type="button" (click)="share()">
+      <mat-icon>share</mat-icon>
+      Share
+    </button>
+    <button
+      matButton="tonal"
+      type="button"
+      [attr.aria-pressed]="favorite()"
+      (click)="toggleFavorite()"
+    >
+      <mat-icon [class.filled]="favorite()">star</mat-icon>
+      {{ favorite() ? 'Starred' : 'Star' }}
+    </button>
+  </mat-card-actions>
+</mat-card>
+
+<nav mat-tab-nav-bar [tabPanel]="tabPanel" aria-label="Event sections">
+  @for (tab of tabs; track tab.path) {
+    <a
+      mat-tab-link
+      [routerLink]="tab.path"
+      routerLinkActive
+      #link="routerLinkActive"
+      [active]="link.isActive"
+    >
+      {{ tab.label }}
+    </a>
+  }
+</nav>
+<mat-tab-nav-panel #tabPanel class="tab-panel">
+  <router-outlet />
+</mat-tab-nav-panel>

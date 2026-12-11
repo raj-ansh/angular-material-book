@@ -1,0 +1,32 @@
+// src/app/events/event-detail-page/event-detail-page.scss
+:host {
+  display: grid;
+  gap: 16px;
+}
+
+.back {
+  justify-self: start;
+}
+
+.title {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.availability {
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.tab-panel {
+  display: block;
+  padding-top: 8px;
+}
+
+.delete {
+  color: var(--mat-sys-error);
+}

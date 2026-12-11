@@ -1,0 +1,50 @@
+// src/app/events/event-form/event-form.scss
+:host {
+  display: block;
+}
+
+.event-form {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.form-title {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.duration {
+  display: grid;
+  gap: 4px;
+}
+
+.duration-label {
+  font: var(--mat-sys-body-medium);
+}
+
+.duration mat-slider {
+  width: 100%;
+  max-width: 420px;
+}
+
+.save-error {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+  font: var(--mat-sys-body-medium);
+}

@@ -1,0 +1,73 @@
+// src/app/events/event-card/event-card.scss
+:host {
+  display: block;
+}
+
+mat-card-header {
+  align-items: flex-start;
+}
+
+.favorite {
+  margin-inline-start: auto;
+}
+
+.favorite.on mat-icon {
+  font-variation-settings: 'FILL' 1;
+  color: var(--mat-sys-primary);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.category {
+  padding: 2px 10px;
+  border-radius: var(--mat-sys-corner-full);
+  font: var(--mat-sys-label-medium);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.category-social {
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
+
+.availability {
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.availability.full {
+  color: var(--mat-sys-error);
+}
+
+.occupancy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: var(--mat-sys-body-small);
+}
+
+.occupancy mat-progress-bar {
+  flex: 1;
+  max-width: 240px;
+}
+
+.note {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+:host(.compact) mat-card-content {
+  display: none;
+}
+
+// A heading for screen-reader navigation; the card title sets its look.
+.title {
+  margin: 0;
+  font: inherit;
+}

@@ -1,0 +1,72 @@
+// src/app/events/event-list-page/event-list-page.scss
+:host {
+  display: grid;
+  gap: 16px;
+}
+
+.heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-title {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.filters mat-form-field {
+  flex: 1 1 260px;
+}
+
+.category-filter {
+  flex-wrap: wrap;
+  justify-self: start;
+}
+
+.result-count,
+.empty,
+.loading,
+.stats-placeholder,
+.status {
+  margin: 0;
+  font: var(--mat-sys-body-medium);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+app-event-card.starts-soon {
+  border-inline-start: 4px solid var(--mat-sys-tertiary);
+  border-radius: var(--mat-sys-corner-medium);
+}
+
+.load-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+
+  p {
+    flex: 1 1 240px;
+    margin: 0;
+    font: var(--mat-sys-body-medium);
+  }
+}
+
+// While empty, take the live region out of the grid so it adds no gap.
+// (display: none would also hide it from screen readers.)
+.result-count:empty {
+  position: absolute;
+}

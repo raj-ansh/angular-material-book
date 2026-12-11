@@ -1,0 +1,54 @@
+<!-- src/app/events/event-card/event-card.html -->
+<mat-card appearance="outlined">
+  <mat-card-header>
+    <mat-card-title>
+      <h2 class="title">{{ event().title }}</h2>
+    </mat-card-title>
+    <mat-card-subtitle>
+      {{ event().startsAt | date: 'MMM d, y, h:mm a' }} · {{ event().venue }}
+    </mat-card-subtitle>
+    <button
+      matIconButton
+      type="button"
+      class="favorite"
+      [matTooltip]="favorite() ? 'Remove from favorites' : 'Add to favorites'"
+      [class.on]="favorite()"
+      [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="'Favorite ' + event().title"
+      (click)="toggleFavorite()"
+    >
+      <mat-icon>star</mat-icon>
+    </button>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="meta">
+      <span class="category" [class]="categoryClass()">{{ event().category | categoryLabel }}</span>
+      <span class="availability" [class.full]="full()">{{ availability() }}</span>
+    </p>
+    <div class="occupancy">
+      <mat-progress-bar
+        mode="determinate"
+        [value]="percentTaken()"
+        [attr.aria-label]="'Seats taken for ' + event().title"
+      />
+      <span>{{ event().registered / event().capacity | percent }} full</span>
+    </div>
+    <ng-content />
+    <p class="note">
+      <ng-content select="[eventCardNote]">Open to all employees.</ng-content>
+    </p>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button
+      matButton="filled"
+      type="button"
+      [disabled]="full()"
+      (click)="requestRegistration()"
+    >
+      Register
+    </button>
+    <ng-content select="[eventCardActions]" />
+  </mat-card-actions>
+</mat-card>

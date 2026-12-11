@@ -1,0 +1,19 @@
+<!-- src/app/events/event-stats/event-stats.html -->
+<h2 class="title">At a glance</h2>
+<ul class="rows">
+  @for (row of rows(); track row.category) {
+    <li>
+      <mat-icon aria-hidden="true">
+        @switch (row.category) {
+          @case ('workshop') { construction }
+          @case ('talk') { record_voice_over }
+          @case ('social') { celebration }
+          @default { school }
+        }
+      </mat-icon>
+      <span class="label">{{ row.category | categoryLabel }}</span>
+      <span class="count">{{ row.count }} · {{ row.seats }} seats</span>
+    </li>
+  }
+</ul>
+<p class="total">{{ totalSeats() }} seats in total</p>

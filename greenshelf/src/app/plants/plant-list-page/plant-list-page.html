@@ -1,0 +1,106 @@
+<!-- src/app/plants/plant-list-page/plant-list-page.html -->
+<div class="heading">
+  <h1 class="section-title">My plants</h1>
+  <a matButton="filled" routerLink="/plants/new">
+    <mat-icon>add</mat-icon>
+    Add plant
+  </a>
+</div>
+
+@if (reminders.message(); as message) {
+  <p class="reminder">{{ message }}</p>
+}
+
+<div class="filters">
+  <mat-form-field class="search" subscriptSizing="dynamic">
+    <mat-label>Search plants</mat-label>
+    <mat-icon matIconPrefix aria-hidden="true">search</mat-icon>
+    <input
+      matInput
+      type="search"
+      [value]="query()"
+      (input)="query.set($any($event.target).value)"
+    />
+  </mat-form-field>
+  <mat-slide-toggle
+    [checked]="needsWaterOnly()"
+    (change)="needsWaterOnly.set($event.checked)"
+  >
+    Needs water
+  </mat-slide-toggle>
+</div>
+
+<mat-button-toggle-group
+  multiple
+  aria-label="Locations"
+  [value]="locations()"
+  (change)="locations.set($event.value)"
+>
+  @for (option of locationOptions; track option.value) {
+    <mat-button-toggle [value]="option.value">{{
+      option.label
+    }}</mat-button-toggle>
+  }
+</mat-button-toggle-group>
+
+<mat-button-toggle-group
+  aria-label="Sort by"
+  hideSingleSelectionIndicator
+  [value]="sortBy()"
+  (change)="sortBy.set($event.value)"
+>
+  <mat-button-toggle value="nextWatering"
+    >Next watering</mat-button-toggle
+  >
+  <mat-button-toggle value="name">Name</mat-button-toggle>
+</mat-button-toggle-group>
+
+<!-- Always rendered, so screen readers announce the first change. -->
+<p class="result-count" role="status">
+  @if (filtering()) {
+    {{ visiblePlants().length }} of {{ store.plants().length }} plants
+    shown
+  }
+</p>
+
+@if (store.error(); as error) {
+  <div class="status" role="alert">
+    <p>Couldn’t load your plants.</p>
+    <button matButton="tonal" type="button" (click)="store.reload()">
+      Try again
+    </button>
+  </div>
+} @else if (store.isLoading() && store.plants().length === 0) {
+  <p class="status">Loading plants…</p>
+} @else {
+  <div class="grid">
+    @for (plant of visiblePlants(); track plant.id) {
+      <app-plant-card
+        [plant]="plant"
+        [today]="today"
+        [pinned]="pinned.has(plant.id)"
+        (pinnedChange)="pinned.set(plant.id, $event)"
+        (watered)="water(plant)"
+      >
+        @if (plant.notes) {
+          <span plantCardNote>{{ plant.notes }}</span>
+        }
+      </app-plant-card>
+    } @empty {
+      @if (filtering()) {
+        <p class="status">No plants match these filters.</p>
+      } @else {
+        <p class="status">
+          No plants yet.
+          <a routerLink="/plants/new">Add your first plant</a>.
+        </p>
+      }
+    }
+  </div>
+}
+
+@defer (on viewport) {
+  <app-care-tips />
+} @placeholder {
+  <div class="tips-placeholder" aria-hidden="true"></div>
+}

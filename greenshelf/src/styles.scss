@@ -1,0 +1,69 @@
+// src/styles.scss
+@use '@angular/material' as mat;
+@use './styles/theme-colors' as brand;
+
+html {
+  height: 100%;
+
+  // Follow the operating system's light/dark setting by default.
+  color-scheme: light dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: brand.$primary-palette,
+        tertiary: brand.$tertiary-palette,
+      ),
+      typography: (
+        plain-family: Roboto,
+        brand-family: Archivo,
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+
+  // Stronger contrast for users who ask for it in their OS settings.
+  @media (prefers-contrast: more) {
+    @include brand.high-contrast-overrides(color-scheme);
+  }
+}
+
+// An explicit choice made in GreenShelf overrides the OS setting.
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
+
+// Exercise 9-3: a terracotta (tertiary-container) top bar…
+.app-toolbar {
+  @include mat.toolbar-overrides(
+    (
+      container-background-color: var(--mat-sys-tertiary-container),
+      container-text-color: var(--mat-sys-on-tertiary-container),
+    )
+  );
+}
+
+// …and softer, rounder cards everywhere.
+html {
+  @include mat.card-overrides(
+    (
+      outlined-container-shape: var(--mat-sys-corner-extra-large),
+      elevated-container-shape: var(--mat-sys-corner-extra-large),
+    )
+  );
+}

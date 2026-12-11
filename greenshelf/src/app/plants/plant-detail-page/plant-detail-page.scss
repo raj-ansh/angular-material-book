@@ -1,0 +1,14 @@
+// src/app/plants/plant-detail-page/plant-detail-page.scss
+:host {
+  display: grid;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+}
+
+.delete {
+  color: var(--mat-sys-error);
+}

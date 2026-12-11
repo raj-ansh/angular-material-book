@@ -1,0 +1,34 @@
+// src/app/plants/plant-form/plant-form.scss
+.plant-form {
+  display: grid;
+  gap: 8px;
+}
+
+.form-title {
+  margin: 0 0 8px;
+  font: var(--mat-sys-headline-small);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 16px;
+}
+
+.pot {
+  display: grid;
+}
+
+.pot-label {
+  font: var(--mat-sys-body-medium);
+}
+
+.save-error {
+  color: var(--mat-sys-error);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

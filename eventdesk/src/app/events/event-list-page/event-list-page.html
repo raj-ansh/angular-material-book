@@ -1,0 +1,74 @@
+<!-- src/app/events/event-list-page/event-list-page.html -->
+<div class="heading-row">
+  <h1 class="section-title">Upcoming events</h1>
+  <a matButton="filled" routerLink="/events/new">
+    <mat-icon>add</mat-icon>
+    New event
+  </a>
+</div>
+
+<div class="filters">
+  <mat-form-field>
+    <mat-label>Search events</mat-label>
+    <input matInput type="search" [(ngModel)]="query" />
+  </mat-form-field>
+  <mat-slide-toggle [(ngModel)]="favoritesOnly">Starred only</mat-slide-toggle>
+</div>
+
+<mat-button-toggle-group
+  multiple
+  aria-label="Filter by category"
+  class="category-filter"
+  [(ngModel)]="categories"
+>
+  <mat-button-toggle value="workshop">Workshops</mat-button-toggle>
+  <mat-button-toggle value="talk">Talks</mat-button-toggle>
+  <mat-button-toggle value="training">Training</mat-button-toggle>
+  <mat-button-toggle value="social">Social</mat-button-toggle>
+</mat-button-toggle-group>
+
+@if (loadError()) {
+  <div class="load-error" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>Couldn’t load events. {{ loadError() }}</p>
+    <button matButton="tonal" type="button" (click)="reload()">Try again</button>
+  </div>
+} @else if (loading() && !events().length) {
+  <p class="loading" role="status">Loading events…</p>
+} @else {
+  <!-- Always rendered: a live region announces changes to its content,
+       so it must exist before the first filter is applied. -->
+  <p class="result-count" role="status">
+    @if (query() || favoritesOnly() || categories().length) {
+      {{ visibleEvents().length }} of {{ events().length }} events shown
+    }
+  </p>
+
+  @for (event of visibleEvents(); track event.id; let first = $first) {
+    <app-event-card
+      [event]="event"
+      [appStartsSoon]="event.startsAt"
+      [now]="today()"
+      [favorite]="isFavorite(event.id)"
+      (favoriteChange)="setFavorite(event.id, $event)"
+      (registerRequested)="onRegisterRequested($event)"
+      [compact]="!first"
+    >
+      <a eventCardActions matButton [routerLink]="['/events', event.id]">Details</a>
+    </app-event-card>
+  } @empty {
+    @if (events().length) {
+      <p class="empty">No events match your filters.</p>
+    } @else {
+      <p class="empty">No events yet. <a routerLink="/events/new">Create the first one</a>.</p>
+    }
+  }
+
+  @defer (on idle) {
+    <app-event-stats [events]="events()" />
+  } @placeholder {
+    <p class="stats-placeholder">Loading statistics…</p>
+  }
+}
+
+<p class="status" role="status">{{ status() }}</p>

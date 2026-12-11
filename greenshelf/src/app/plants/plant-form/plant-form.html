@@ -1,0 +1,169 @@
+<!-- src/app/plants/plant-form/plant-form.html -->
+<form class="plant-form" [formRoot]="plantForm">
+  <h1 class="form-title">Add plant</h1>
+
+  <mat-form-field>
+    <mat-label>Name</mat-label>
+    <input matInput [formField]="plantForm.name" />
+    @if (plantForm.name().pending()) {
+      <mat-hint>Checking name…</mat-hint>
+    }
+    <mat-hint align="end"
+      >{{ model().name.length }} / {{ nameMax }}</mat-hint
+    >
+    <mat-error>{{ errorText(plantForm.name) }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Species</mat-label>
+    <input
+      matInput
+      [formField]="plantForm.species"
+      [matAutocomplete]="speciesList"
+    />
+    <mat-autocomplete #speciesList="matAutocomplete">
+      @for (option of speciesOptions(); track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-autocomplete>
+    <mat-hint>Pick a common houseplant or type any species.</mat-hint>
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Location</mat-label>
+      <mat-select [formField]="plantForm.location">
+        @for (group of locationGroups; track group.label) {
+          <mat-optgroup [label]="group.label">
+            @for (location of group.locations; track location) {
+              <mat-option [value]="location">{{
+                labels[location]
+              }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(plantForm.location) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Water every</mat-label>
+      <input
+        matInput
+        type="number"
+        [formField]="plantForm.waterEveryDays"
+      />
+      <span matTextSuffix>days</span>
+      <mat-error>{{ errorText(plantForm.waterEveryDays) }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Last watered</mat-label>
+      <input
+        matInput
+        class="date-input"
+        [matDatepicker]="datePicker"
+        [formField]="$any(plantForm.lastWateredAt)"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+      <mat-datepicker #datePicker />
+      <mat-error>{{ errorText(plantForm.lastWateredAt) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Remind me at</mat-label>
+      <input
+        matInput
+        class="time-input"
+        [matTimepicker]="timePicker"
+        matTimepickerMin="07:00"
+        matTimepickerMax="21:00"
+        [formField]="plantForm.reminderTime"
+      />
+      <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+      <mat-timepicker #timePicker interval="30m" />
+      <mat-hint>Optional</mat-hint>
+      <mat-error>{{ errorText(plantForm.reminderTime) }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="pot">
+    <label class="pot-label" for="pot">
+      Pot diameter:
+      <strong>{{ formatPot(model().potDiameterCm) }}</strong>
+    </label>
+    <mat-slider
+      min="5"
+      max="40"
+      step="1"
+      discrete
+      [displayWith]="formatPot"
+    >
+      <input
+        id="pot"
+        matSliderThumb
+        [formField]="plantForm.potDiameterCm"
+      />
+    </mat-slider>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Care notes</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="2"
+      cdkAutosizeMaxRows="8"
+      [formField]="plantForm.notes"
+    ></textarea>
+    <mat-error>{{ errorText(plantForm.notes) }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Care tags</mat-label>
+    <mat-chip-grid
+      #tagGrid
+      aria-label="Care tags"
+      [formField]="plantForm.tags"
+    >
+      @for (tag of model().tags; track tag) {
+        <mat-chip-row (removed)="removeTag(tag)">
+          {{ tag }}
+          <button
+            matChipRemove
+            type="button"
+            [attr.aria-label]="'Remove tag ' + tag"
+          >
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+      }
+      <input
+        placeholder="Add a tag…"
+        [matChipInputFor]="tagGrid"
+        [matChipInputSeparatorKeyCodes]="separatorKeys"
+        (matChipInputTokenEnd)="addTag($event)"
+      />
+    </mat-chip-grid>
+    <mat-hint>Press Enter or comma to add a tag.</mat-hint>
+  </mat-form-field>
+
+  @if (saveError()) {
+    <p class="save-error" role="alert">{{ saveError() }}</p>
+  }
+
+  <div class="actions">
+    <button matButton type="button" (click)="closed.emit()">
+      Cancel
+    </button>
+    <button
+      matButton="filled"
+      type="submit"
+      [disabled]="plantForm().submitting()"
+    >
+      {{ plantForm().submitting() ? 'Saving…' : 'Add plant' }}
+    </button>
+  </div>
+</form>

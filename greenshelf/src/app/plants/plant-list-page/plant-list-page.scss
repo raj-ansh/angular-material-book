@@ -1,0 +1,56 @@
+// src/app/plants/plant-list-page/plant-list-page.scss
+:host {
+  display: grid;
+  gap: 16px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+}
+
+mat-button-toggle-group {
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.result-count,
+.status,
+.reminder {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+// While empty, take the live region out of the layout (display: none
+// would also hide it from screen readers).
+.result-count:empty {
+  position: absolute;
+}
+
+.tips-placeholder {
+  height: 180px;
+}

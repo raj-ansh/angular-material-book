@@ -1,0 +1,15 @@
+# Dependencies and build output (each project)
+node_modules
+dist/
+.angular/
+out-tsc/
+coverage/
+__screenshots__/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log

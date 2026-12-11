@@ -1,0 +1,144 @@
+<!-- src/app/events/event-form/event-form.html -->
+<form class="event-form" [formRoot]="eventForm">
+  <h1 class="form-title">New event</h1>
+
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput [formField]="eventForm.title" />
+    @if (eventForm.title().pending()) {
+      <mat-hint>Checking title…</mat-hint>
+    }
+    <mat-hint align="end">{{ model().title.length }} / {{ titleMax }}</mat-hint>
+    <mat-error>{{ errorText(eventForm.title) }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea
+      matInput
+      cdkTextareaAutosize
+      cdkAutosizeMinRows="3"
+      cdkAutosizeMaxRows="10"
+      [formField]="eventForm.description"
+    ></textarea>
+    <mat-hint>What will people learn or do? Markdown is not supported.</mat-hint>
+    <mat-error>{{ errorText(eventForm.description) }}</mat-error>
+  </mat-form-field>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Category</mat-label>
+      <mat-select [formField]="eventForm.category">
+        @for (group of categoryGroups; track group.label) {
+          <mat-optgroup [label]="group.label">
+            @for (option of group.options; track option.value) {
+              <mat-option [value]="option.value">{{ option.label }}</mat-option>
+            }
+          </mat-optgroup>
+        }
+      </mat-select>
+      <mat-error>{{ errorText(eventForm.category) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Capacity</mat-label>
+      <input matInput type="number" [formField]="eventForm.capacity" />
+      <span matTextSuffix>seats</span>
+      <mat-error>{{ errorText(eventForm.capacity) }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field>
+      <mat-label>Date</mat-label>
+      <input
+        matInput
+        class="date-input"
+        [matDatepicker]="datePicker"
+        [matDatepickerFilter]="isWeekday"
+        [formField]="$any(eventForm.date)"
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+      <mat-datepicker #datePicker />
+      <mat-hint>Weekdays only</mat-hint>
+      <mat-error>{{ errorText(eventForm.date) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Start time</mat-label>
+      <input
+        matInput
+        class="time-input"
+        [matTimepicker]="timePicker"
+        matTimepickerMin="08:00"
+        matTimepickerMax="18:00"
+        [formField]="eventForm.startTime"
+      />
+      <mat-timepicker-toggle matIconSuffix [for]="timePicker" />
+      <mat-timepicker #timePicker interval="15m" />
+      <mat-error>{{ errorText(eventForm.startTime) }}</mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="duration">
+    <label class="duration-label" for="duration">
+      Duration: <strong>{{ formatDuration(model().durationMinutes) }}</strong>
+    </label>
+    <mat-slider min="30" max="240" step="15" discrete showTickMarks [displayWith]="formatDuration">
+      <input id="duration" matSliderThumb [formField]="eventForm.durationMinutes" />
+    </mat-slider>
+  </div>
+
+  <mat-form-field>
+    <mat-label>Venue</mat-label>
+    <mat-icon matIconPrefix aria-hidden="true">location_on</mat-icon>
+    <input matInput [formField]="eventForm.venue" [matAutocomplete]="venueList" />
+    <mat-autocomplete #venueList="matAutocomplete">
+      @for (option of venueOptions(); track option) {
+        <mat-option [value]="option">{{ option }}</mat-option>
+      }
+    </mat-autocomplete>
+    <mat-hint>Pick a known room or type any address.</mat-hint>
+    <mat-error>{{ errorText(eventForm.venue) }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Tags</mat-label>
+    <mat-chip-grid #tagGrid aria-label="Tags" [formField]="eventForm.tags">
+      @for (tag of model().tags; track tag) {
+        <mat-chip-row (removed)="removeTag(tag)">
+          {{ tag }}
+          <button matChipRemove type="button" [attr.aria-label]="'Remove tag ' + tag">
+            <mat-icon>cancel</mat-icon>
+          </button>
+        </mat-chip-row>
+      }
+      <input
+        placeholder="Add a tag…"
+        [matChipInputFor]="tagGrid"
+        [matChipInputSeparatorKeyCodes]="separatorKeys"
+        (matChipInputTokenEnd)="addTag($event)"
+      />
+    </mat-chip-grid>
+    <mat-hint>Press Enter or comma to add a tag.</mat-hint>
+    <mat-error>{{ errorText(eventForm.tags) }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Organizer email</mat-label>
+    <mat-icon matIconPrefix aria-hidden="true">mail</mat-icon>
+    <input matInput type="email" autocomplete="email" [formField]="eventForm.organizerEmail" />
+    <mat-error>{{ errorText(eventForm.organizerEmail) }}</mat-error>
+  </mat-form-field>
+
+  @if (saveError()) {
+    <p class="save-error" role="alert">{{ saveError() }}</p>
+  }
+
+  <div class="actions">
+    <button matButton type="button" (click)="closed.emit()">Cancel</button>
+    <button matButton="filled" type="submit" [disabled]="eventForm().submitting()">
+      {{ eventForm().submitting() ? 'Saving…' : 'Create event' }}
+    </button>
+  </div>
+</form>
