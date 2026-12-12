@@ -41,4 +41,10 @@ application from Chapter 21; listings in earlier chapters show the code
 as it was at that point in the book, so some differ from the final
 files. Chapter 21 and Appendix D match this code.
 
+## License
+
+The code in this repository is released under the [MIT License](LICENSE).
+The book's text and figures are not covered by this license; they remain
+© 2026 Rajkumar Panda, all rights reserved.
+
 Found a problem? Please open an issue.
